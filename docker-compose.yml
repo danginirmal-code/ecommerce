@@ -1,19 +1,14 @@
 services:
   backend:
     build:
-      context: .
-      dockerfile: ./backend/Dockerfile
-
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: ecommerce-backend
-
     restart: unless-stopped
-
     env_file:
-      - .env
-
+      - ./backend/.env
     ports:
       - "5000:5000"
-
     networks:
       - ecommerce-network
 
@@ -21,17 +16,14 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-
     container_name: ecommerce-frontend
-
     restart: unless-stopped
-
+    env_file:
+      - ./frontend/.env
     ports:
       - "3000:80"
-
     depends_on:
       - backend
-
     networks:
       - ecommerce-network
 
