@@ -6,7 +6,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import axios from "../lib/axios";
 
 const stripePromise = loadStripe(
-pk_test_51UhRsLRPBlyvP6qijZ5L7KeD20V11NX42xMqj4eD3FZ7nQXvxerLBP5C50HMQG1RV0H61rKQlQbL8efvO9zegpvL00bdQk4suw
+"pk_test_51UhRsLRPBlyvP6qijZ5L7KeD20V11NX42xMqj4eD3FZ7nQXvxerLBP5C50HMQG1RV0H61rKQlQbL8efvO9zegpvL00bdQk4suw"
 );
 
 const OrderSummary = () => {
