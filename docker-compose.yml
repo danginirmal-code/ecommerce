@@ -1,3 +1,4 @@
+
 services:
   backend:
     build:
@@ -8,7 +9,7 @@ services:
     env_file:
       - ./backend/.env
     ports:
-      - "5000:5000"
+      - "5001:5001"
     networks:
       - ecommerce-network
 
@@ -16,12 +17,12 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY}
     container_name: ecommerce-frontend
     restart: unless-stopped
-    env_file:
-      - ./frontend/.env
     ports:
-      - "3000:80"
+      - "3001:80"
     depends_on:
       - backend
     networks:
